@@ -4,9 +4,9 @@ function Stats({courses}) {
     const highlightCourses = courses.filter((course) => course.highlight ).length;
     return (
         <section className="courses--stats">
-            <div>Total Courses: {totalCourses}</div>
-            <div>Free Courses: {freeCourses}</div>
-            <div>Highlighted Courses: {highlightCourses}</div>
+            <p>Total Courses: <span>{totalCourses}</span></p>
+            <p>Free Courses: <span>{freeCourses}</span></p>
+            <p>Highlighted Courses: <span>{highlightCourses}</span></p>
         </section>
 
     )
