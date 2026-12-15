@@ -1,9 +1,9 @@
 import { useState } from "react";
-import CourseCard from "../components/CourseCard";
+import CourseCard from "../components/Courses/Card";
 import courses from "../data/courses"
-import Stats from "../components/CoursesStats";
+import Stats from "../components/Courses/Stats.jsx";
 import Counter from "../components/Counter";
-import CoursesFilter from "../components/CoursesFilter";
+import CoursesFilter from "../components/Courses/Filter.jsx";
 
 function Courses() {
   const [search, setSearch] = useState("");

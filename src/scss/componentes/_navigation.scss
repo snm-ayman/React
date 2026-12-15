@@ -13,7 +13,8 @@
   transition: background-color 0.2s, color 0.2s;
   text-decoration: none;
 }
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a.active{
   color: $white;
   background-color: $navy-light;
 }

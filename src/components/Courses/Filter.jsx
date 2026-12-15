@@ -1,4 +1,4 @@
-function CoursesFilter({search, setSearch, typeFilter, setTypeFilter, specialOnly, setSpecialOnly}) {
+function Filter({search, setSearch, typeFilter, setTypeFilter, specialOnly, setSpecialOnly}) {
 
     return (
         <search className="courses-search">
@@ -38,4 +38,4 @@ function CoursesFilter({search, setSearch, typeFilter, setTypeFilter, specialOnl
 
     )
 }
-export default CoursesFilter;
+export default Filter;

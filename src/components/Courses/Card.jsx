@@ -1,6 +1,7 @@
 import { useState } from "react";
+import {Link} from "react-router";
 
-function CourseCard({
+function Card({
                         id,
                         title,
                         lessons,
@@ -27,7 +28,7 @@ function CourseCard({
                 <span>{challenges === "Yes" ? "Has Challenges" : "No Challenges"}</span>
             </div>
             {isSpecial && <span className="special">Special</span>}
-
+            <Link to={`/courses/${id}`} className="description-toggle">View Course</Link>
             {description && (
                 <button
                     className="description-toggle"
@@ -45,4 +46,4 @@ function CourseCard({
     );
 }
 
-export default CourseCard;
+export default Card;

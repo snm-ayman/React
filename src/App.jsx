@@ -1,30 +1,34 @@
 //import Layout
-import Header from "./components/layout/Header";
-import Footer from "./components/layout/Footer";
+import Mainlayout from "@components/layout/MainLayout.jsx";
+import Simplelayout from "@components/layout/SimpleLayout.jsx";
 // Import Pages
 import {Routes, Route} from "react-router";
+import Home from "./Pages/home.jsx";
 import LandingPage from "./Pages/Landingpage";
 import Courses from "./Pages/Courses";
 import Register from "./Pages/Register";
 import Contact from "./Pages/Contact";
 import About from "./Pages/About";
+import PageNotFound from "./Pages/404";
+import CourseDetails from "./Pages/CourseDetails.jsx";
 
 function App() {
     return (
         <>
-            <Header />
-            <main className="main--content" id="main">
-                <Routes>
-                    <Route path="/" element={<h1>Home</h1>} />
+            <Routes>
+                <Route element={<Mainlayout />}>
+                    <Route path="/" element={<Home />} />
                     <Route path="/landingpage" element={<LandingPage />} />
                     <Route path="/courses" element={<Courses />} />
-                    <Route path="/register" element={<Register />} />
+                    <Route path="/courses/:id" element={<CourseDetails />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/about" element={<About />} />
-                    <Route path="*" element={<h1>404 - Seite nicht gefunden</h1>} />
-                </Routes>
-            </main>
-            <Footer />
+                </Route>
+                <Route element={<Simplelayout />}>
+                    <Route path="/register" element={<Register />} />
+                    <Route path="*" element={<PageNotFound />} />
+                </Route>
+            </Routes>
         </>
     );
 }

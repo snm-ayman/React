@@ -1,5 +1,5 @@
 import Navbar from "./Navbar";
-
+//import logo from "../../assets/logo.jpg";
 function Header() {
     return (
         <header className="site-header">

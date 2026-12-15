@@ -1,0 +1,335 @@
+@use "../base/variables" as *;
+@use "../mixins" as *;
+.counter {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  margin: 30px auto;
+  padding: 28px;
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-top: 4px solid $primary;
+  border-radius: 16px;
+  box-shadow: $shadow-sm;
+  text-align: center;
+}
+
+.counter .counter-value {
+  margin: 0 0 24px;
+  padding: 24px 12px;
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $blue-100;
+  border-radius: 12px;
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.counter .counter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.counter .counter-actions button {
+  flex: 1 1 100px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+          background-color 0.2s,
+          border-color 0.2s;
+}
+
+.counter .counter-actions button:focus-visible {
+  outline: 3px solid $focus-ring;
+  outline-offset: 3px;
+}
+
+/* Increase */
+.counter .counter-increase {
+  background-color: $primary;
+  color: $white;
+}
+
+.counter .counter-increase:hover {
+  background-color: $primary-hover;
+}
+
+/* Decrease */
+.counter .counter-decrease {
+  background-color: $rose-50;
+  color: $rose-700;
+  border-color: $rose-200;
+}
+
+.counter .counter-decrease:hover {
+  background-color: $rose-100;
+}
+
+/* Show And Hide */
+.counter .counter-toggle {
+  background-color: $slate-100;
+  color: $text-body;
+  border-color: $border-color;
+}
+
+.counter .counter-toggle:hover {
+  background-color: $border-color;
+}
+
+// ============================ Filter Styl =================================
+
+.courses-search {
+  padding: 24px;
+  margin-bottom: 24px;
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-top: 4px solid $primary;
+  border-radius: 16px;
+  box-shadow: $shadow-sm;
+}
+
+.courses-search-label {
+  display: block;
+  margin-bottom: 12px;
+  color: $text-dark;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.courses-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px auto;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.courses-search-input,
+.courses-search-select,
+.courses-special-filter {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 16px;
+  background-color: $bg-light;
+  color: $text-dark;
+  border: 1px solid $slate-300;
+  border-radius: 10px;
+  font: inherit;
+  transition:
+          background-color 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s;
+}
+
+.courses-search-select,
+.courses-special-filter {
+  cursor: pointer;
+}
+
+.courses-search-input::placeholder {
+  color: $text-muted;
+}
+
+.courses-search-input:hover,
+.courses-search-select:hover,
+.courses-special-filter:hover {
+  border-color: $slate-400;
+}
+
+.courses-search-input:focus,
+.courses-search-select:focus {
+  outline: none;
+  background-color: $white;
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba($primary, 0.15);
+}
+
+.courses-special-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: $text-body;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.courses-special-filter input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: $primary;
+  cursor: pointer;
+}
+
+.courses-special-filter input:focus-visible {
+  outline: 3px solid $focus-ring;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .courses-search-controls {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+
+  .courses-special-filter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .courses-search-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .courses-special-filter {
+    white-space: normal;
+  }
+}
+// ================================ Course Card Style ======================
+
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+.course-card {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  background-color: $white;
+  border: 1px solid $border-color;
+  border-top: 4px solid $primary;
+  border-radius: 16px;
+  box-shadow: $shadow-sm;
+  transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+}
+
+.course-card:hover {
+  border-color: $focus-ring;
+  box-shadow: $shadow-md;
+}
+
+.course-card h3 {
+  margin: 0 0 12px;
+  padding-right: 85px;
+  color: $text-dark;
+  font-size: 24px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.course-card .lessons-count {
+  margin: 0 0 20px;
+  color: $text-muted;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Price And Challenges */
+.course-card .info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid $border-color;
+}
+
+.course-card .info > span:first-child {
+  color: $primary;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.course-card .info > span:last-child {
+  color: $text-muted;
+  font-size: 13px;
+}
+
+.course-card .info > .free {
+  padding: 5px 12px;
+  background-color: $green-100;
+  color: $green-700;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Special Badge */
+.course-card .special {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  padding: 5px 10px;
+  background-color: $amber-100;
+  color: $amber-800;
+  border: 1px solid $amber-200;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Description Button */
+.course-card .description-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px 16px;
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $blue-200;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+          background-color 0.2s,
+          color 0.2s,
+          border-color 0.2s;
+}
+
+.course-card .description-toggle:hover {
+  background-color: $primary;
+  color: $white;
+  border-color: $primary;
+}
+
+.course-card .description-toggle:focus-visible {
+  outline: 3px solid $focus-ring;
+  outline-offset: 3px;
+}
+
+.course-card .description-toggle[aria-expanded="true"] {
+  background-color: $primary;
+  color: $white;
+  border-color: $primary;
+}
+
+/* Description */
+.course-card .course-description {
+  margin: 16px 0 0;
+  padding: 16px;
+  background-color: $bg-light;
+  color: $text-body;
+  border-left: 3px solid $primary;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
