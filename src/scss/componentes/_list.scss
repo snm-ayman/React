@@ -1,0 +1,21 @@
+@use "../base/variables" as *;
+@use "../mixins" as *;
+ul {
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    @include rem(gap, 9px);
+    @include rem(margin-bottom, 15px);
+    &:before {
+      content: "";
+      @include rem(width, 7px);
+      @include rem(height, 7px);
+      background-color: $headline-color-h2;
+      border-radius: 50%;
+      border: 1px solid transparent;
+    }
+  }
+}

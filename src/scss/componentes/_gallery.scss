@@ -1,0 +1,17 @@
+@use "../base/variables" as *;
+@use "../mixins" as *;
+.gallery {
+  .images--container {
+    display: flex;
+    @include rem(gap, 30px);
+    justify-content: center;
+    flex-wrap: wrap;
+    @include rem(margin, 30px 0);
+    .img {
+      object-fit: cover;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+}

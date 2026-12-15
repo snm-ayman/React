@@ -1,0 +1,21 @@
+@use "base/variables" as *;
+
+.site-footer {
+    padding: 32px 24px;
+    color: $slate-300;
+    background-color: $bg-dark;
+    text-align: center;
+}
+.site-footer strong {
+    color: $slate-50;
+    font-size: 20px;
+}
+.site-footer p {
+    margin: 12px 0 20px;
+    color: $slate-400;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+.site-footer small {
+    color: $slate-400;
+}

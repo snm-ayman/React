@@ -1,0 +1,26 @@
+@use "base/variables" as *;
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px max(24px, calc((100% - 1152px) / 2));
+    background-color: $bg-dark;
+    border-bottom: 3px solid $primary;
+}
+.site-logo {
+    color: $slate-50;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}

@@ -1,0 +1,82 @@
+/* -------------------------------------------------------------------------- */
+
+/*	Responsive Breakpoints
+/* -------------------------------------------------------------------------- */
+$w-min: 360px;
+$w-xs: 480px;
+$w-sm: 640px;
+$w-md: 768px;
+$w-lg: 1070px;
+$w-xl-content: 1290px;
+$w-xl: 1350px;
+$w-xxl: 1920px;
+
+$content-width: 1440px;
+
+// ==========================================
+// 1. Grundfarben (Palette)
+// ==========================================
+
+// Schwarz & Weiß
+$black: #000;
+$white: #fff;
+
+// Grau-Blau (Slate)
+$slate-50: #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-900: #0f172a;
+
+// Blau
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
+$blue-300: #93c5fd;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$navy-light: #1e3a5f;
+
+// Rot / Rosa
+$rose-50: #fff1f2;
+$rose-100: #ffe4e6;
+$rose-200: #fecdd3;
+$rose-700: #be123c;
+
+// Grün
+$green-100: #dcfce7;
+$green-700: #15803d;
+
+// Gelb / Bernstein
+$amber-100: #fef3c7;
+$amber-200: #fde68a;
+$amber-800: #92400e;
+
+
+
+$primary: $blue-600;
+$primary-hover: $blue-700;
+$primary-light: $blue-50;
+$focus-ring: $blue-300;
+
+$text-dark: $slate-900;
+$text-body: $slate-600;
+$text-muted: $slate-500;
+
+$border-color: $slate-200;
+$bg-light: $slate-50;
+$bg-dark: $slate-900;
+
+$shadow-sm: 0 8px 24px rgba($slate-900, 0.05);
+$shadow-md: 0 12px 32px rgba($slate-900, 0.1);
+
+
+
+$headline-color-h1: rgb(255, 93, 5);
+$headline-color-h2: rgb(9, 37, 63);
+$input-hover: #caeaf1;
+$btn-primary-hover: #a92a26;
+$btn-primary-bg: #c43a38;

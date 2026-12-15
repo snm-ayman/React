@@ -1,0 +1,84 @@
+@use "base/variables" as *;
+.counter {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    margin: 30px auto;
+    padding: 28px;
+    background-color: $white;
+    border: 1px solid $border-color;
+    border-top: 4px solid $primary;
+    border-radius: 16px;
+    box-shadow: $shadow-sm;
+    text-align: center;
+}
+
+.counter .counter-value {
+    margin: 0 0 24px;
+    padding: 24px 12px;
+    background-color: $primary-light;
+    color: $primary;
+    border: 1px solid $blue-100;
+    border-radius: 12px;
+    font-size: 36px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.counter .counter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.counter .counter-actions button {
+    flex: 1 1 100px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+            background-color 0.2s,
+            border-color 0.2s;
+}
+
+.counter .counter-actions button:focus-visible {
+    outline: 3px solid $focus-ring;
+    outline-offset: 3px;
+}
+
+/* Increase */
+.counter .counter-increase {
+    background-color: $primary;
+    color: $white;
+}
+
+.counter .counter-increase:hover {
+    background-color: $primary-hover;
+}
+
+/* Decrease */
+.counter .counter-decrease {
+    background-color: $rose-50;
+    color: $rose-700;
+    border-color: $rose-200;
+}
+
+.counter .counter-decrease:hover {
+    background-color: $rose-100;
+}
+
+/* Show And Hide */
+.counter .counter-toggle {
+    background-color: $slate-100;
+    color: $text-body;
+    border-color: $border-color;
+}
+
+.counter .counter-toggle:hover {
+    background-color: $border-color;
+}

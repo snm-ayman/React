@@ -1,0 +1,19 @@
+@use "../base/variables" as *;
+@use "../mixins" as *;
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  @include rem(gap, 8px);
+}
+.site-nav a {
+  @include rem(padding, 10px 16px);
+  color: $slate-300;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: $white;
+  background-color: $navy-light;
+}
