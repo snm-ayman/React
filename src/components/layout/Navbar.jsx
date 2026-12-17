@@ -10,6 +10,7 @@ function Navbar() {
                     <li className="menu-item"> <NavLink to="/about" className="menu--item-link">About us</NavLink></li>
                     <li className="menu-item"> <NavLink to="/contact" className="menu--item-link">Contact</NavLink></li>
                     <li className="menu-item"> <NavLink to="/register" className="menu--item-link">Register</NavLink></li>
+                    <li className="menu-item"> <NavLink to="/team" className="menu--item-link">Team</NavLink></li>
                 </ul>
             </div>
         </nav>

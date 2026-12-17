@@ -43,7 +43,6 @@ $rem-px-only: false !default;
   @if list.length($result) == 1 {
     @return list.nth($result, 1);
   }
-
   @return $result;
 }
 

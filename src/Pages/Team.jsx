@@ -1,17 +1,58 @@
-import users from "../data/users.jsx"
-export function Users()  {
+import { useEffect, useState } from "react";
+
+
+export function Team() {
+
+    const [ users, setUsers ] = useState([]);
+    const [ isLoading, setIsLoading ] = useState(true);
+    const [ error, setError ] = useState("");
+
+    useEffect(() => {
+
+        fetch('https://fooapi.com/api/users?limit=14')
+
+            .then(res => {
+                if (!res.ok) throw new Error("Failed To Load Users");
+                return res.json();
+            })
+
+            .then(data => setUsers(data.data))
+            .catch((problem) => setError(problem.message))
+            .finally(() => setIsLoading(false))
+
+    }, []);
 
     return (
         <>
             <h1>Users</h1>
-            {
-                users.map((user) =>(
-                    <div key={user.id}>
-                        <h2>{user.firstName}</h2>
-                        <p>Age: {user.age}</p>
-                    </div>
-                ))
-            }
+
+            {isLoading && <p>Users Is Loading ...</p>}
+
+            {error && <p>Error: {error}</p>}
+
+            {!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}
+
+            <div className="users-grid">
+                {users.map((user) => (
+                    <article className="user-card" key={user.id}>
+                        <div className="user-card-header">
+                            <h2 className="user-card-name">
+                                {user.name} {user.lastname}
+                            </h2>
+                        </div>
+                        <dl className="user-card-details">
+                            <div className="user-card-detail">
+                                <dt>Age</dt>
+                                <dd>{user.age}</dd>
+                            </div>
+                            <div className="user-card-detail">
+                                <dt>Gender</dt>
+                                <dd>{user.gender}</dd>
+                            </div>
+                        </dl>
+                    </article>
+                ))}
+            </div>
         </>
-    )
+    );
 }
