@@ -1,6 +1,6 @@
 @use 'sass:math';
 @mixin respond-to-max($maxWidth) {
-  @if unit($maxWidth) == 'px' {
+  @if math.unit($maxWidth) == 'px' {
     $maxEm: math.div($maxWidth, 16px) + 0em;
 
     @media only screen and (max-width: $maxEm) {
@@ -10,7 +10,7 @@
 }
 
 @mixin respond-to-min($minWidth) {
-  @if unit($minWidth) == 'px' {
+  @if math.unit($minWidth) == 'px' {
     $minEm: math.div($minWidth, 16px) + 0em;
 
     @media only screen and (min-width: $minEm) {

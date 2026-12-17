@@ -1,7 +1,8 @@
 @use "../base/variables" as *;
 @use "../mixins" as *;
 
-.site-nav {
+.menu--items {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   @include rem(gap, 8px);

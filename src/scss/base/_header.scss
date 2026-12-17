@@ -1,4 +1,4 @@
-@use "base/variables" as *;
+@use "variables" as *;
 
 .site-header {
     display: flex;
@@ -11,11 +11,8 @@
     border-bottom: 3px solid $primary;
 }
 .site-logo {
-    color: $slate-50;
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: -1px;
-    text-decoration: none;
+    width: 80px;
+    height: 68px;
 }
 
 @media (max-width: 600px) {
