@@ -1,12 +1,13 @@
 import Navbar from "./Navbar";
+import {Link} from "react-router";
 import logo from "../../assets/logo.png";
 function Header() {
     return (
         <header className="site-header">
             <div>
-                <a className="site-logo" href="/">
+                <Link className="site-logo" to="/">
                     <img className="site-logo" src={logo} alt="Site Logo" />
-                </a>
+                </Link>
             </div>
 
             <Navbar />
