@@ -20,9 +20,9 @@ concurrency:
 
 jobs:
 
-  # 01 - Code Quality
-  lint:
-    name: Code Quality
+  # 01 - Continuous Integration
+  ci:
+    name: Validate and Build Application
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -44,58 +44,26 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
-
-  # 02 - Security
-  security:
-    name: Security Audit
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-
       - name: Audit dependencies
         run: npm audit --audit-level=high
-
-
-  # 03 - Build
-  build:
-    name: Build React Application
-    needs: [lint, security]
-
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Build application
         run: npm run build
 
       - name: Validate build output
         run: |
-          test -d dist
-          test -s dist/index.html
+          if [ ! -d "dist" ]; then
+            echo "::error::Build directory is missing"
+            exit 1
+          fi
+
+          if [ ! -f "dist/index.html" ] || [ ! -s "dist/index.html" ]; then
+            echo "::error::index.html is missing or empty"
+            exit 1
+          fi
+
+          echo "Build validation successful"
+          echo "Distribution size:"
           du -sh dist/
 
       - name: Upload Pages artifact
@@ -105,11 +73,10 @@ jobs:
           path: dist/
           retention-days: 7
 
-
-  # 04 - Deployment
+  # 02 - Continuous Deployment
   deploy:
     name: Deploy to GitHub Pages
-    needs: build
+    needs: ci
 
     if: github.ref == 'refs/heads/testing' && github.event_name != 'pull_request'
 
